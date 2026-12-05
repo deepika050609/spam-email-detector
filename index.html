@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spam Email Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+    h1 { color: #1e293b; margin-bottom: 10px; }
+    p { color: #475569; font-size: 14px; }
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      margin-top: 10px;
+      resize: vertical;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover { background-color: #1d4ed8; }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Spam Email Detector</h1>
+    <p>Paste or type your email message below:</p>
+    <textarea id="emailInput" placeholder="Enter email text here..."></textarea>
+    <br>
+    <button onclick="checkSpam()">Check Email</button>
+    <div id="result">Result: Waiting for input...</div>
+  </div>
+
+  <script>
+    const spamWords = [
+      "free", "win", "won", "winner", "cash", "prize", "lottery", "urgent",
+      "claim", "click here", "buy now", "discount", "offer", "limited time",
+      "gift card", "congratulations", "loan", "credit", "password", "suspended",
+      "verify", "account", "exclusive", "deal", "reward", "act fast", "100%"
+    ];
+
+    function checkSpam() {
+      const text = document.getElementById("emailInput").value.trim().toLowerCase();
+      const resultDiv = document.getElementById("result");
+
+      if (!text) {
+        resultDiv.textContent = "Please enter an email message!";
+        resultDiv.style.color = "#d97706";
+        return;
+      }
+
+      let score = 0;
+      spamWords.forEach(word => {
+        if (text.includes(word)) score++;
+      });
+
+      if (score >= 2 || text.includes("click here") || text.includes("won a free")) {
+        resultDiv.textContent = "Result: SPAM EMAIL 🚨";
+        resultDiv.style.color = "#dc2626";
+      } else {
+        resultDiv.textContent = "Result: NOT SPAM (Safe) ✅";
+        resultDiv.style.color = "#16a34a";
+      }
+    }
+  </script>
+</body>
+</html>
